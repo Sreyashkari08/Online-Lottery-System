@@ -1,4 +1,5 @@
 """Online Lottery System (OLS) - Flask application."""
+import os
 import secrets
 from functools import wraps
 
