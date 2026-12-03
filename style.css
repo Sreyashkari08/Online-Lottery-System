@@ -1,0 +1,26 @@
+/* Online Lottery System (OLS) - theme */
+:root { --ols-purple: #4b2a8f; --ols-purple-dark: #36206b; --ols-gold: #f5b301; --ols-bg: #f6f4fb; }
+body { background: var(--ols-bg); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+.navbar-ols { background: linear-gradient(90deg, var(--ols-purple-dark), var(--ols-purple)); }
+.footer-ols { background: var(--ols-purple-dark); color: #d8d0ee; }
+.hero { background: linear-gradient(135deg, var(--ols-purple-dark), var(--ols-purple) 60%, #7b4ed1); }
+.btn-ols { background: var(--ols-purple); color: #fff; border: none; }
+.btn-ols:hover, .btn-ols:focus { background: var(--ols-purple-dark); color: #fff; }
+.btn-ols:disabled { background: #a79bc9; color: #fff; }
+.text-ols { color: var(--ols-purple); }
+.section-title { color: var(--ols-purple-dark); font-weight: 700; margin-bottom: 1rem; border-left: 5px solid var(--ols-gold); padding-left: .6rem; }
+.narrow { max-width: 480px; margin-top: 2rem; }
+.draw-card { border: 0; border-top: 4px solid var(--ols-gold); transition: transform .15s; }
+.draw-card:hover { transform: translateY(-3px); }
+.stat-card { background: #fff; border-radius: .6rem; padding: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.1); text-align: center; height: 100%; }
+.stat-num { font-size: 1.6rem; font-weight: 700; color: var(--ols-purple); }
+.step { width: 48px; height: 48px; line-height: 48px; border-radius: 50%; background: var(--ols-gold); color: #222; font-weight: 700; margin: 0 auto .5rem; }
+.balls { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; }
+td .balls { justify-content: flex-start; }
+.ball { display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+        background: #e6e0f5; color: var(--ols-purple-dark); font-weight: 700; font-size: .9rem; }
+.ball.hit { background: var(--ols-gold); color: #222; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ols-gold); }
+.number-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.8rem, 1fr)); gap: .4rem; }
+.num-btn { border: 2px solid #d3c9ee; background: #fff; border-radius: 50%; width: 2.8rem; height: 2.8rem; font-weight: 600; color: var(--ols-purple-dark); }
+.num-btn:hover { border-color: var(--ols-purple); }
+.num-btn.selected { background: var(--ols-purple); border-color: var(--ols-purple); color: #fff; }

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import balls, draw_card %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero text-center text-white">
+  <div class="container py-5">
+    <h1 class="display-4 fw-bold">Online Lottery System</h1>
+    <p class="lead mb-4">Pick your numbers, buy your ticket and check your results - all in one place.</p>
+    {% if session.user_id %}
+      <a class="btn btn-warning btn-lg me-2" href="{{ url_for('draws_list') }}">Browse Draws</a>
+      <a class="btn btn-outline-light btn-lg" href="{{ url_for('tickets_history') }}">My Tickets</a>
+    {% else %}
+      <a class="btn btn-warning btn-lg me-2" href="{{ url_for('register') }}">Create Account</a>
+      <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container mt-5">
+  <h2 class="section-title">Upcoming Draws</h2>
+  <div class="row g-4">
+    {% for d in draws %}{{ draw_card(d) }}
+    {% else %}<p class="text-muted">No open draws right now. Please check back soon.</p>{% endfor %}
+  </div>
+
+  {% if latest %}
+  <div class="card shadow-sm mt-5">
+    <div class="card-body text-center">
+      <h4>Latest Result: {{ latest.title }}</h4>
+      {{ balls(latest.nums) }}
+      <a href="{{ url_for('result_detail', draw_id=latest.draw_id) }}" class="btn btn-outline-secondary btn-sm mt-2">Full details</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <h2 class="section-title mt-5">How It Works</h2>
+  <div class="row g-4 text-center">
+    <div class="col-md-3"><div class="step">1</div><h6>Register</h6><p class="small text-muted">Create your free account.</p></div>
+    <div class="col-md-3"><div class="step">2</div><h6>Choose a draw</h6><p class="small text-muted">See prices and draw dates.</p></div>
+    <div class="col-md-3"><div class="step">3</div><h6>Pick numbers</h6><p class="small text-muted">Choose your own or use Quick Pick.</p></div>
+    <div class="col-md-3"><div class="step">4</div><h6>Check results</h6><p class="small text-muted">Your tickets are verified automatically.</p></div>
+  </div>
+</div>
+{% endblock %}

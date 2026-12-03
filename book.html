@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import csrf %}
+{% block title %}Book Ticket{% endblock %}
+{% block content %}
+<div class="container mt-3">
+  <h2 class="section-title">Book a Ticket: {{ draw.title }}</h2>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card shadow-sm"><div class="card-body">
+        <h5>Draw details</h5>
+        <p class="text-muted small">{{ draw.description or '' }}</p>
+        <ul class="list-unstyled mb-0">
+          <li><strong>Price:</strong> {{ draw.ticket_price|money }}</li>
+          <li><strong>Pick:</strong> {{ draw.numbers_per_ticket }} numbers from 1-{{ draw.max_number }}</li>
+          <li><strong>Draw date:</strong> {{ draw.draw_date|dt }}</li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card shadow-sm"><div class="card-body">
+        <form method="post" action="{{ url_for('book_ticket', draw_id=draw.id) }}">
+          {{ csrf() }}
+          <input type="hidden" name="numbers" id="numbers-input" value="{{ selected }}">
+          <div id="number-picker" data-max="{{ draw.max_number }}" data-count="{{ draw.numbers_per_ticket }}"
+               data-quickpick-url="{{ url_for('quick_pick', draw_id=draw.id) }}">
+            <p>Choose <strong>{{ draw.numbers_per_ticket }}</strong> numbers
+              (<span id="counter">0</span> / {{ draw.numbers_per_ticket }} selected).</p>
+            <div class="number-grid" id="number-grid"></div>
+            <noscript><div class="alert alert-warning mt-2">JavaScript is required to pick numbers.</div></noscript>
+            <div class="mt-3"><strong>Your numbers:</strong> <span id="selected-display" class="balls d-inline-flex"></span></div>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="button" class="btn btn-outline-primary" id="quick-pick-btn">Quick Pick (random)</button>
+            <button type="button" class="btn btn-outline-secondary" id="clear-btn">Clear</button>
+            <button class="btn btn-ols ms-auto" id="submit-btn" disabled>Buy Ticket - {{ draw.ticket_price|money }}</button>
+          </div>
+        </form>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

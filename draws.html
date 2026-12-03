@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import draw_card %}
+{% block title %}Lottery Draws{% endblock %}
+{% block content %}
+<div class="container mt-3">
+  <h2 class="section-title">Lottery Draws</h2>
+  <div class="row g-4">
+    {% for d in draws %}{{ draw_card(d) }}{% else %}<p class="text-muted">No draws have been created yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

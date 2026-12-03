@@ -1,0 +1,65 @@
+{% macro csrf() -%}<input type="hidden" name="_csrf" value="{{ csrf_token() }}">{%- endmacro %}
+
+{% macro balls(nums, hits=[]) -%}
+<div class="balls">{% for n in nums %}<span class="ball{% if n in hits %} hit{% endif %}">{{ n }}</span>{% endfor %}</div>
+{%- endmacro %}
+
+{% macro status_badge(d) -%}
+{% if d.status == 'completed' %}<span class="badge bg-secondary">Result published</span>
+{% elif d.is_bookable %}<span class="badge bg-success">Open</span>
+{% else %}<span class="badge bg-warning text-dark">Closed</span>{% endif %}
+{%- endmacro %}
+
+{% macro ticket_badge(t) -%}
+{% if not t.result_published %}<span class="badge bg-info text-dark">Awaiting result</span>
+{% elif t.is_winner %}<span class="badge bg-success">{{ t.tier }}</span>
+{% else %}<span class="badge bg-light text-dark border">No prize</span>{% endif %}
+{%- endmacro %}
+
+{% macro draw_card(d) -%}
+<div class="col-md-6 col-lg-4">
+  <div class="card h-100 shadow-sm draw-card">
+    <div class="card-body d-flex flex-column">
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <h5 class="card-title mb-0">{{ d.title }}</h5>{{ status_badge(d) }}
+      </div>
+      <p class="text-muted small flex-grow-1">{{ d.description or 'Pick your lucky numbers!' }}</p>
+      <ul class="list-unstyled small mb-3">
+        <li><strong>Ticket price:</strong> {{ d.ticket_price|money }}</li>
+        <li><strong>Pick:</strong> {{ d.numbers_per_ticket }} numbers from 1-{{ d.max_number }}</li>
+        <li><strong>Draw date:</strong> {{ d.draw_date|dt }}</li>
+      </ul>
+      {% if d.is_bookable %}
+        <a class="btn btn-ols" href="{{ url_for('book_ticket', draw_id=d.id) }}">Buy Ticket</a>
+      {% elif d.status == 'completed' %}
+        <a class="btn btn-outline-secondary" href="{{ url_for('result_detail', draw_id=d.id) }}">View Result</a>
+      {% else %}
+        <button class="btn btn-outline-secondary" disabled>Sales Closed</button>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro ticket_table(tickets, show_owner=False) -%}
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+  <thead><tr><th>Ticket</th>{% if show_owner %}<th>Player</th>{% endif %}<th>Draw</th><th>Your Numbers</th><th>Price</th><th>Purchased</th><th>Result</th></tr></thead>
+  <tbody>
+  {% for t in tickets %}
+    <tr>
+      <td>#{{ t.id }}</td>
+      {% if show_owner %}<td>{{ t.full_name }}<br><small class="text-muted">{{ t.email }}</small></td>{% endif %}
+      <td><a href="{{ url_for('result_detail', draw_id=t.draw_id) if t.result_published else url_for('draws_list') }}">{{ t.title }}</a><br><small class="text-muted">{{ t.draw_date|dt }}</small></td>
+      <td>{{ balls(t.nums, t.hits) }}</td>
+      <td>{{ t.total_price|money }}</td>
+      <td>{{ t.purchased_at|dt }}</td>
+      <td>{{ ticket_badge(t) }}{% if t.result_published %}<br><small class="text-muted">{{ t.matches }} match{{ '' if t.matches == 1 else 'es' }}</small>{% endif %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="text-center text-muted py-4">No tickets to show.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{%- endmacro %}

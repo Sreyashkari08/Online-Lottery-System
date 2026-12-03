@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ticket_table %}
+{% block title %}My Tickets{% endblock %}
+{% block content %}
+<div class="container mt-3">
+  <h2 class="section-title">My Ticket History</h2>
+  <p class="text-muted small">Matching numbers are highlighted in gold once a result has been published.</p>
+  {{ ticket_table(tickets) }}
+  <a class="btn btn-ols" href="{{ url_for('draws_list') }}">Buy another ticket</a>
+</div>
+{% endblock %}

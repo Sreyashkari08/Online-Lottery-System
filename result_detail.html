@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import balls, ticket_table %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<div class="container mt-3">
+  <h2 class="section-title">{{ draw.title }} - Result</h2>
+  <div class="card shadow-sm mb-4"><div class="card-body text-center">
+    <p class="mb-1 text-muted">Winning numbers (published {{ result.published_at|dt }})</p>
+    {{ balls(result.nums) }}
+    <p class="small text-muted mt-3 mb-0">Jackpot: all {{ draw.numbers_per_ticket }} match &middot;
+      Second Prize: {{ draw.numbers_per_ticket - 1 }} match &middot; Third Prize: {{ draw.numbers_per_ticket - 2 }} match</p>
+  </div></div>
+
+  {% if session.user_id %}
+    <h4>{{ 'All tickets for this draw' if show_owner else 'Your tickets for this draw' }}</h4>
+    {{ ticket_table(tickets, show_owner) }}
+  {% else %}
+    <div class="alert alert-info"><a href="{{ url_for('login', next=request.path) }}">Login</a> to verify your tickets against these numbers.</div>
+  {% endif %}
+  <a class="btn btn-outline-secondary" href="{{ url_for('results_list') }}">All results</a>
+</div>
+{% endblock %}
