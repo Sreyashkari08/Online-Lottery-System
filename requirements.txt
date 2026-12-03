@@ -3,3 +3,5 @@ PyMySQL>=1.1,<2.0
 cryptography>=42.0
 Werkzeug>=3.0,<4.0
 pytest>=8.0
+gunicorn
+
