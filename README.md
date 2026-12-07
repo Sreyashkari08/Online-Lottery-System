@@ -92,3 +92,6 @@ All relationships use foreign keys; passwords are stored only as PBKDF2 hashes.
 * Pages look unstyled - Bootstrap loads from a CDN, so an internet connection is needed.
 
 See `TESTING.md` for the test plan.
+
+
+Live Demo Link: https://online-lottery-system-2.onrender.com
