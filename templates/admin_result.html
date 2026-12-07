@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import csrf %}
+{% block title %}Publish Result{% endblock %}
+{% block content %}
+<div class="container mt-3">
+  <h2 class="section-title">Publish Result: {{ draw.title }}</h2>
+  <div class="card shadow-sm"><div class="card-body">
+    <p class="text-muted">Choose {{ draw.numbers_per_ticket }} winning numbers from 1-{{ draw.max_number }}. Publishing closes the draw and cannot be undone.</p>
+    <form method="post" action="{{ url_for('admin_result', draw_id=draw.id) }}">
+      {{ csrf() }}
+      <input type="hidden" name="numbers" id="numbers-input" value="{{ selected }}">
+      <div id="number-picker" data-max="{{ draw.max_number }}" data-count="{{ draw.numbers_per_ticket }}"
+           data-quickpick-url="{{ url_for('quick_pick', draw_id=draw.id) }}">
+        <p><span id="counter">0</span> / {{ draw.numbers_per_ticket }} selected</p>
+        <div class="number-grid" id="number-grid"></div>
+        <div class="mt-3"><strong>Winning numbers:</strong> <span id="selected-display" class="balls d-inline-flex"></span></div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button type="button" class="btn btn-outline-primary" id="quick-pick-btn">Generate random numbers</button>
+        <button type="button" class="btn btn-outline-secondary" id="clear-btn">Clear</button>
+        <button class="btn btn-ols ms-auto" id="submit-btn" disabled>Publish Result</button>
+      </div>
+    </form>
+  </div></div>
+</div>
+{% endblock %}

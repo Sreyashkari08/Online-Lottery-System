@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ticket_table %}
+{% block title %}All Tickets{% endblock %}
+{% block content %}
+<div class="container mt-3">
+  <h2 class="section-title">All Tickets</h2>
+  <form method="get" action="{{ url_for('admin_tickets') }}" class="row g-2 mb-3">
+    <div class="col-auto"><select name="draw_id" class="form-select">
+      <option value="">All draws</option>
+      {% for d in draws %}<option value="{{ d.id }}" {{ 'selected' if d.id == draw_id }}>{{ d.title }}</option>{% endfor %}
+    </select></div>
+    <div class="col-auto"><button class="btn btn-ols">Filter</button></div>
+    <div class="col-auto"><a class="btn btn-outline-secondary" href="{{ url_for('admin_dashboard') }}">Back</a></div>
+  </form>
+  {{ ticket_table(tickets, True) }}
+</div>
+{% endblock %}

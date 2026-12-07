@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import balls %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<div class="container mt-3">
+  <h2 class="section-title">Lottery Results</h2>
+  <div class="row g-4">
+    {% for r in results %}
+    <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body">
+      <h5>{{ r.title }}</h5>
+      <p class="small text-muted mb-2">Draw date: {{ r.draw_date|dt }} &middot; Published: {{ r.published_at|dt }}</p>
+      {{ balls(r.nums) }}
+      <a class="btn btn-sm btn-outline-secondary mt-2" href="{{ url_for('result_detail', draw_id=r.draw_id) }}">Verify my tickets</a>
+    </div></div></div>
+    {% else %}<p class="text-muted">No results have been published yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

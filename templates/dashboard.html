@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import draw_card, ticket_table %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-3">
+  <h2 class="section-title">Welcome, {{ user.full_name }}</h2>
+  <div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat-card"><div class="stat-num">{{ stats.tickets }}</div>Tickets bought</div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="stat-num">{{ stats.spent|money }}</div>Total spent</div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="stat-num">{{ stats.wins }}</div>Winning tickets</div></div>
+    <div class="col-md-3"><div class="stat-card small text-start"><strong>{{ user.email }}</strong><br>{{ user.phone or 'No phone' }}<br>Member since {{ user.created_at|dt }}</div></div>
+  </div>
+
+  <h4>Available Draws</h4>
+  <div class="row g-4 mb-4">
+    {% for d in draws %}{{ draw_card(d) }}{% else %}<p class="text-muted">No open draws right now.</p>{% endfor %}
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center">
+    <h4>Recent Tickets</h4><a href="{{ url_for('tickets_history') }}" class="btn btn-sm btn-outline-secondary">View all</a>
+  </div>
+  {{ ticket_table(tickets) }}
+</div>
+{% endblock %}
